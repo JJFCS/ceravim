@@ -1,7 +1,9 @@
 
+-- done - remove TS
+
 require("onncera.plugins.theme")  --  theme is set in : `onncera.neovide.lua'
 require("onncera.options")
-require("onncera.plugins.ts")
+require("onncera.plugins.ts")  -- remove
 require("onncera.plugins.telescope")
 require("onncera.plugins.blink")
 require("onncera.plugins.mason")

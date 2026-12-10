@@ -1,75 +1,51 @@
 
 --** TODO
--- NIL
+-- this comes from other files .. neovide binds , telescope binds , nvim tree binds , clearing multicursor binds
 --**
 
 
 -- emulating emacs bindings into neovim
 -- ============================================================
-local f = require("onncera.bespoke")
+local bf = require("onncera.bespoke")  -- no longer needed but just keeping in case (bf == bespoke functions)
 
 
 -- INSERT MODE
-vim.keymap.set("i", "<C-g>", "<C-o>")  -- use one normal mode command then put us back in insert mode
-vim.keymap.set("i", "<C-e>", "<End>")
 vim.keymap.set("i", "<C-c>", "<Esc>")
-vim.keymap.set("i", "<C-d>", "<Del>")
-vim.keymap.set("i", "<C-a>", f.onncera_beg_of_line_insert, { expr = true, desc = "toggle beg of line" })
-vim.keymap.set("i", "<C-l>", "<C-\\><C-o>zz")  -- center the current line
--- how CTRL-N and CTRL-P behave when there is an autocomplete popup menu visible vs when there isn't
-vim.keymap.set("i", "<C-n>", "<Down>") ; vim.keymap.set("i", "<C-p>", "<Up>")
-vim.keymap.set("i", "<C-b>", "<Left>") ; vim.keymap.set("i", "<C-f>", "<Right>")
-vim.keymap.set("i", "<M-f>", "<C-Right>") ; vim.keymap.set("i", "<M-b>", "<C-Left>")
 
 
 -- NORMAL MODE
 vim.keymap.set("n", "<C-b>", "h") ; vim.keymap.set("n", "<C-n>", "j") ; vim.keymap.set("n", "<C-p>", "k") ; vim.keymap.set("n", "<C-f>", "l")
-vim.keymap.set("n", "<C-a>", f.onncera_beg_of_line, { expr = true, desc = "toggle beg of line" }) ; vim.keymap.set("n", "<C-e>", "$")
-vim.keymap.set("n", "<M-f>", "e")
-vim.keymap.set("n", "<M-b>", "b")
-vim.keymap.set("n", "<C-d>", "x")
-vim.keymap.set("n", "<C-h>", "X")
-
-vim.keymap.set("n", "<C-l>", "zz", { desc = "center current line" })
-vim.keymap.set("n", "<M-d>", "de", { desc = "boom through the next word end" })
-
 vim.keymap.set("n", "<C-Space>", "v")  -- like setting a mark in emacs
-vim.keymap.set("n", "<M-Up>", "<C-u>zz", { desc = "prev half page and recenter" }) ; vim.keymap.set("n", "<M-Down>", "<C-d>zz", { desc = "next half page and recenter" })
-vim.keymap.set("n", "<C-Up>", "{", { desc = "backward paragraph" }) ; vim.keymap.set("n", "<C-Down>", "}", { desc = "forwards paragraph" })
+vim.keymap.set("n", "<C-u>", "<C-u>zz", { desc = "prev half page and recenter" })
+vim.keymap.set("n", "<C-d>", "<C-d>zz", { desc = "next half page and recenter" })
+vim.keymap.set("n", "<C-a>", bf.onncera_beg_of_line, { expr = true, desc = "toggle beg of line" })
+vim.keymap.set("n", "<C-e>", "$")
 
 
 -- VISUAL MODE
 vim.keymap.set("x", "<C-b>", "h") ; vim.keymap.set("x", "<C-n>", "j") ; vim.keymap.set("x", "<C-p>", "k") ; vim.keymap.set("x", "<C-f>", "l")
-vim.keymap.set("x", "<C-a>", f.onncera_beg_of_line, { expr = true, desc = "toggle beg of line" }) ; vim.keymap.set("x", "<C-e>", "$")
-vim.keymap.set("x", "<M-f>", "e")
-vim.keymap.set("x", "<M-b>", "b")
-
-vim.keymap.set("x", "<C-Space>", "<C-\\><C-n>", { desc = "end the selection" }) ; vim.keymap.set("x", "<C-l>", "zz",  { desc = "center the current line" })
-vim.keymap.set("x", "<M-Up>", "<C-u>zz", { desc = "extend up half a page" }) ; vim.keymap.set("x", "<M-Down>",  "<C-d>zz", { desc = "extend down half a page" })
-vim.keymap.set("x", "<C-Up>", "{", { desc = "backward paragraph" }) ; vim.keymap.set("x", "<C-Down>", "}", { desc = "forwards paragraph" })
+vim.keymap.set("x", "<C-Space>", "<C-\\><C-n>", { desc = "end the selection" })
+vim.keymap.set("x", "<C-u>", "<C-u>zz", { desc = "extend up   half a page" })
+vim.keymap.set("x", "<C-d>", "<C-d>zz", { desc = "extend down half a page" })
+vim.keymap.set("x", "<C-a>", bf.onncera_beg_of_line, { expr = true, desc = "toggle beg of line" })
+vim.keymap.set("x", "<C-e>", "$")
 
 
 -- CUT + COPY + PASTE
-vim.keymap.set("n", "<C-y>", '"+P', { desc = "paste from system clipboard" })
-vim.keymap.set("x", "<C-y>", '"+P', { desc = "paste from system clipboard" })
-vim.keymap.set("n", "<C-k>", f.onncera_kill_line, { expr = true, desc = "cut to the end of the line" })
-vim.keymap.set("x", "<C-w>", "d", { desc = "boom selected text" })
-vim.keymap.set("x", "<M-w>", "y", { desc = "copy selected text" })
 vim.keymap.set("n", "<M-Backspace>", "db", { desc = "delete backward a word" })
-vim.keymap.set("n", "<C-o>", "O<Esc>", { desc = "open line above" })
-
+vim.keymap.set("n", "<leader>y", '"+y')
+vim.keymap.set("x", "<leader>y", '"+y')
+vim.keymap.set("n", "<leader>Y", '"+y')
+vim.keymap.set("x", "<leader>Y", '"+y')
+vim.keymap.set("n", "<leader>p", '"+p')
+vim.keymap.set("x", "<leader>p", '"+P')
+vim.keymap.set("n", "<leader>P", '"+P')
 
 -- UNDO/REDO
-vim.keymap.set("n", "<C-/>",   "<Cmd>undo<CR>", { desc = "undo" })
-vim.keymap.set("x", "<C-/>",   "<Cmd>undo<CR>", { desc = "undo" })
-vim.keymap.set("n", "<C-S-/>", "<Cmd>redo<CR>", { desc = "redo" })
-vim.keymap.set("x", "<C-S-/>", "<Cmd>redo<CR>", { desc = "redo" })
-
-
--- window commands
-vim.keymap.set({ "n", "x" }, "<C-x>0", "<Cmd>confirm close<CR>", { desc = "close this window" })
-vim.keymap.set({ "n", "x" }, "<C-x>1", "<Cmd>only<CR>", { desc = "keep only this window" })
-vim.keymap.set({ "n", "x" }, "<C-x>o", "<Cmd>wincmd w<CR>", { desc = "focus next window" })
+vim.keymap.set("n", "<C-/>", "<Cmd>undo<CR>", { desc = "undo" })
+vim.keymap.set("x", "<C-/>", "<Cmd>undo<CR>", { desc = "undo" })
+vim.keymap.set("n", "<C-?>", "<Cmd>redo<CR>", { desc = "redo" })
+vim.keymap.set("x", "<C-?>", "<Cmd>redo<CR>", { desc = "redo" })
 
 
 -- CLEAR MULTICURSOR

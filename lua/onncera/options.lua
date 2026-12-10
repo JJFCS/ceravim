@@ -48,7 +48,7 @@ vim.opt.updatetime = 50
 
 -- behavior settings
 vim.opt.hidden = true
-vim.opt.clipboard:append("unnamedplus")  -- TODO .. this uses the system's clipboard. want?
+vim.opt.clipboard = ""
 vim.opt.path:append("**")
 vim.opt.isfname:append("@-@")
 vim.opt.splitright = true

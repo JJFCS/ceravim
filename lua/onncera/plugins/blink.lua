@@ -12,12 +12,13 @@ require("blink.cmp").setup({
 	keymap = {
 		preset = "none",
 		-- @bindings
-		['<M-\\>'] =  { 'show', 'hide', 'fallback' },
-		['<S-Tab>'] = { 'select_prev', 'fallback' },
-		['<Tab>'] =   { 'select_next', 'fallback' },
-		['<C-p>'] =   { 'scroll_documentation_up', 'fallback' },
-		['<C-n>'] =   { 'scroll_documentation_down', 'fallback' },
-		['<CR>'] =    { 'accept', 'fallback' },
+		['<CR>']   = { 'accept', 'fallback' },
+		['<M-\\>'] = { 'show', 'hide', 'fallback' },
+		['<C-Space>'] = { 'show_documentation', 'hide_documentation' },
+		['<C-n>']  = { 'select_next', 'show' },
+		['<C-p>']  = { 'select_prev', 'show' },
+		['<C-u>']  = { 'scroll_documentation_up', 'fallback' }, ['<C-d>'] = { 'scroll_documentation_down', 'fallback' },
+		['<C-k>']  = { 'show_signature', 'hide_signature', 'fallback' },
 	},
 	completion = {
 		list = {
@@ -30,5 +31,6 @@ require("blink.cmp").setup({
 	},
 	cmdline = { enabled = false },
 	fuzzy = { implementation = "lua" },
+	signature = { enabled = true },
 })
 
